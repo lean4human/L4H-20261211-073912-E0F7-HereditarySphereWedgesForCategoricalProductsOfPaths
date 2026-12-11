@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex factors are included. The zero-vertex path described later in the paper produces a product with no nonempty induced vertex set.",
+      "clause": "arbitrary_path_orders",
+      "conclusion": "The universal affirmative statement is the proposition to prove or disprove, answering the direct question about extending Theorem Seventeen.",
+      "definitions": "A path of positive order is indexed by the corresponding finite type. Shifting the paper labels down by one preserves consecutive vertices.",
+      "dependencies": "The fixed target imports Mathlib and quantifies over finite vertex index types. No previously solved graph-product theorem is a premise.",
+      "hypotheses": "Only positivity of each path order is required before the arbitrary nonempty induced vertex set is chosen.",
+      "nonvacuity": "Each positive path order gives an inhabited finite type, and the product contains a vertex whose singleton gives an admissible choice.",
+      "quantifiers": "Both path orders range independently over all positive natural numbers, so the bound on the second order in the theorem is removed.",
+      "scope_and_credit": "This is the independently numbered Question Eighteen of Andrés Carnero Bravo, with the source theorem providing only the bounded-order case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The consecutive test fails for equal labels and is false in a coordinate whose factor has just one vertex. No loops or edges are added there.",
+      "clause": "categorical_adjacency",
+      "conclusion": "Negating the conjunction forbids every categorical edge within the support and allows pairs with a consecutive difference in only one coordinate.",
+      "definitions": "The consecutive predicate allows either of the two successor equalities. Their conjunction across coordinates is categorical adjacency.",
+      "dependencies": "The test uses the finite vertex values and standard natural-number successor equality, together with the coordinate conjunction from the source definition.",
+      "hypotheses": "The paper labels are shifted uniformly. The pair is checked for adjacency when both vertices have nonzero barycentric weights.",
+      "nonvacuity": "An edge exists in the grid of two two-vertex paths between pairs with both labels switched. Equal first coordinates preclude adjacency.",
+      "quantifiers": "For any two vertices of the ambient ordered-pair grid, the support test applies to both coordinates of those exact vertices.",
+      "scope_and_credit": "Section Two defines the product by adjacency in both factors. This is the product used in Section Three and Question Eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole grid and all its singletons are admissible. A pair of vertices in opposite corners can form a nonrectangular admissible set.",
+      "clause": "induced_vertex_sets",
+      "conclusion": "The support therefore represents independent vertices of the induced subgraph while retaining the ambient product adjacency test.",
+      "definitions": "An induced subgraph retains precisely the ambient edges whose two endpoints belong to the chosen vertex set.",
+      "dependencies": "The encoding uses subsets of the ambient product with inherited edges. It needs no rewrite into a product of smaller induced paths.",
+      "hypotheses": "Each nonzero coordinate must be indexed by a vertex of the selected set. No connectivity, enclosure, or fiber condition is imposed on that set.",
+      "nonvacuity": "For any permitted set, assigning weight one to one selected vertex supplies a point because no vertex is adjacent to itself.",
+      "quantifiers": "The set binder ranges over all nonempty subsets of the ambient product grid, including subsets that fail to be products of coordinate sets.",
+      "scope_and_credit": "Carnero Bravo quantifies over induced subgraphs in the definition of the hereditary class on page four and in Theorem Seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights describe lower-dimensional faces. The empty face has no point of the ordinary realization because the total weight must be one.",
+      "clause": "independence_realization",
+      "conclusion": "The subtype, with the induced topology from the finite real coordinate space, is the ordinary geometric realization to which the homotopy alternative applies.",
+      "definitions": "The nonnegative real weights summing to one are barycentric coordinates on the standard simplex. Independent supports select the simplices of the independence complex.",
+      "dependencies": "The construction uses the usual real, finite-sum, and subtype topology infrastructure in Mathlib for the barycentric realization.",
+      "hypotheses": "Weights outside the selected vertices vanish and any pair with nonzero weights must be free of categorical adjacency.",
+      "nonvacuity": "Every selected vertex supplies the corresponding unit coordinate vector and witnesses that the realized complex is nonempty.",
+      "quantifiers": "The realization allows any vector of weights indexed by the grid. Its edge exclusion tests every pair of vertices in the support.",
+      "scope_and_credit": "The independence complex is defined on page three. Page two adopts the geometric realization convention for homotopy statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full graph is the special case of choosing all vertices. Its known homotopy type leaves the assertions for proper induced subgraphs open in the supplied evidence.",
+      "clause": "hereditary_property",
+      "conclusion": "The contractibility or sphere-wedge conclusion is asserted for each resulting unsuspended independence realization.",
+      "definitions": "Membership in the hereditary class means property SP on the induced subgraphs. The complex passed to the predicate is formed from the given selected set.",
+      "dependencies": "The target expresses heredity directly with universal binders and the space predicate, without using the whole-product classification as a premise.",
+      "hypotheses": "The vertex set may be any nonempty subset, without a factor-shape restriction or a bound of four on either order.",
+      "nonvacuity": "The product has vertices for positive orders, so the quantified subset collection contains singletons and the full vertex set.",
+      "quantifiers": "The homotopy alternative is required separately for every permitted induced vertex set at each pair of positive path orders.",
+      "scope_and_credit": "Theorem Seventeen is hereditary. Proposition Fourteen classifies the whole product and carries credit only for that scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is included. An empty indexing type gives a one-point wedge. Unmarked points in the sphere summands are left distinct.",
+      "clause": "ordinary_sphere_wedge",
+      "conclusion": "The alternatives are contractibility or a homotopy equivalence to the quotient wedge with its coinduced topology. The complex itself is unsuspended.",
+      "definitions": "The sphere of dimension d is the unit sphere in Euclidean dimension d plus one. The quotient identifies the marked points with the additional common point.",
+      "dependencies": "The topology is the quotient topology of the sum of the common point and the sphere family. Mathlib supplies contractibility and homotopy equivalence.",
+      "hypotheses": "The space predicate adds no connectivity, purity, uniform dimension or finiteness requirement for the wedge index type.",
+      "nonvacuity": "Realizations for singleton induced subgraphs are single points. The explicit contractibility branch accommodates these spaces.",
+      "quantifiers": "At each permitted induced graph the second alternative supplies its own index type, dimension function and choice of basepoints.",
+      "scope_and_credit": "The source defines property SP on page three. Its separate property P permits disjoint unions of wedges and occurs in the different Question Twenty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An independent complex of a singleton realizes a point. The ordinary wedge with zero sphere summands also realizes a point and does not model the empty space.",
+      "clause": "vertexless_convention",
+      "conclusion": "The affirmative statement gives the ordinary contractible-or-wedge conclusion for all nonempty induced subgraphs and leaves out the empty realization.",
+      "definitions": "Under ordinary realization the independent complex of a vertexless graph has an empty space, since there is no nonnegative weight vector of total weight one.",
+      "dependencies": "The premise uses set nonemptiness and the realization uses total weight one. No augmented empty-sphere model enters the predicate.",
+      "hypotheses": "The formalization adopts the stated nonempty convention. The paper leaves the empty induced subgraph implicit despite its examples of hereditary class membership.",
+      "nonvacuity": "For any positive orders there are actual qualifying vertex sets. Any one vertex of a qualifying set contributes a realization point.",
+      "quantifiers": "The nonempty premise applies to the induced vertex set chosen after the two positive path orders have been fixed.",
+      "scope_and_credit": "Page four places all paths and complete graphs in the hereditary class, and page seven explicitly includes categorical products with a one-vertex factor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61ef0392de75b67d61c9c837662126b7b616bbe7f35ff879c404d8ff19e84c8e",
+  "repository": "lean4human/L4H-20261211-073912-E0F7-HereditarySphereWedgesForCategoricalProductsOfPaths",
+  "reviewer_operation": "site-review-x1UjwlRVVyPLEaYJwSqFDvFhMnVVtFp1ZgBIdiPdvac",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered question on page eight asks to extend the full hereditary assertion of Theorem Seventeen to every second path order. The target retains the arbitrary first order, the categorical adjacency rule, all nonempty induced vertex sets, the geometric realization of independent supports and the unsuspended contractible-or-sphere-wedge conclusion. The nonempty convention is stated expressly and is consistent with the source examples and its one-vertex-factor case. The whole-product classification in Proposition Fourteen and the different lexicographic product question have their separate scopes.",
+  "source_digest": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c",
+  "target_id": "proposition"
+}

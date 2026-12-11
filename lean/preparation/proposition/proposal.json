@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $n$ and $m$, does the categorical product $P_n\\times P_m$ belong to $\\mathcal{SW}$?",
+      "id": "arbitrary_path_orders",
+      "lean_fragment": "  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ S : Set (Fin n × Fin m), S.Nonempty →\n      hasSphereType {x : (Fin n × Fin m) → ℝ //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_k$ has vertices $1,\\ldots,k$, with edges between consecutive integers. In the categorical product $P_n\\times P_m$, vertices $(i,j)$ and $(i',j')$ are adjacent exactly when $\\lvert i-i'\\rvert=1$ and $\\lvert j-j'\\rvert=1$.",
+      "id": "categorical_adjacency",
+      "lean_fragment": "        (∀ u v : Fin n × Fin m, x u ≠ 0 → x v ≠ 0 →\n          ¬ (consecutive u.1.val v.1.val ∧ consecutive u.2.val v.2.val))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$, the induced subgraph $G[S]$ retains all edges of $G$ with both endpoints in $S$.",
+      "id": "induced_vertex_sets",
+      "lean_fragment": "    ∀ S : Set (Fin n × Fin m), S.Nonempty →\n      hasSphereType {x : (Fin n × Fin m) → ℝ //\n        (∀ v, 0 ≤ x v) ∧\n        (∑ v : Fin n × Fin m, x v) = 1 ∧\n        (∀ v, x v ≠ 0 → v ∈ S) ∧\n        (∀ u v : Fin n × Fin m, x u ≠ 0 → x v ≠ 0 →\n          ¬ (consecutive u.1.val v.1.val ∧ consecutive u.2.val v.2.val))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The faces of $\\mathcal I(G[S])$ are the independent vertex subsets of $G[S]$.",
+      "id": "independence_realization",
+      "lean_fragment": "      hasSphereType {x : (Fin n × Fin m) → ℝ //\n        (∀ v, 0 ≤ x v) ∧\n        (∑ v : Fin n × Fin m, x v) = 1 ∧\n        (∀ v, x v ≠ 0 → v ∈ S) ∧\n        (∀ u v : Fin n × Fin m, x u ≠ 0 → x v ≠ 0 →\n          ¬ (consecutive u.1.val v.1.val ∧ consecutive u.2.val v.2.val))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The class $\\mathcal{SW}$ requires property $\\mathcal{SP}$ on each induced subgraph.",
+      "id": "hereditary_property",
+      "lean_fragment": "  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ S : Set (Fin n × Fin m), S.Nonempty →\n      hasSphereType {x : (Fin n × Fin m) → ℝ //\n        (∀ v, 0 ≤ x v) ∧\n        (∑ v : Fin n × Fin m, x v) = 1 ∧\n        (∀ v, x v ≠ 0 → v ∈ S) ∧\n        (∀ u v : Fin n × Fin m, x u ≠ 0 → x v ≠ 0 →\n          ¬ (consecutive u.1.val v.1.val ∧ consecutive u.2.val v.2.val))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Property $\\mathcal{SP}$ means that the independence complex is contractible or homotopy equivalent to an ordinary wedge of spheres. The spheres may have different dimensions, including zero.",
+      "id": "ordinary_sphere_wedge",
+      "lean_fragment": "  let sphere (d : ℕ) : Type :=\n    ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1)\n  let markedPoints (J : Type) (d : J → ℕ) (q : ∀ j, sphere (d j)) :\n      PUnit.{1} ⊕ (Σ j : J, sphere (d j)) → Prop :=\n    fun x => match x with\n      | Sum.inl _ => True\n      | Sum.inr ⟨j, p⟩ => p = q j\n  let identify (J : Type) (d : J → ℕ) (q : ∀ j, sphere (d j)) :\n      (PUnit.{1} ⊕ (Σ j : J, sphere (d j))) →\n      (PUnit.{1} ⊕ (Σ j : J, sphere (d j))) → Prop :=\n    fun a b => markedPoints J d q a ∧ markedPoints J d q b\n  let hasSphereType (X : Type) [TopologicalSpace X] : Prop :=\n    ContractibleSpace X ∨\n      ∃ (J : Type) (d : J → ℕ) (q : ∀ j, sphere (d j)),\n        letI : TopologicalSpace (Quot (identify J d q)) :=\n          TopologicalSpace.coinduced (Quot.mk (identify J d q)) inferInstance\n        Nonempty (X ≃ₕ Quot (identify J d q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper leaves the vertexless induced subgraph implicit. We use the nonempty induced subgraph convention, as indicated by the paper's inclusion of all paths and complete graphs in $\\mathcal{SW}$.",
+      "id": "vertexless_convention",
+      "lean_fragment": "  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ S : Set (Fin n × Fin m), S.Nonempty →\n      hasSphereType {x : (Fin n × Fin m) → ℝ //\n        (∀ v, 0 ≤ x v) ∧\n        (∑ v : Fin n × Fin m, x v) = 1 ∧\n        (∀ v, x v ≠ 0 → v ∈ S) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27d481b4aff78f7f7b19ad99ac125d03babb583a",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative answer as a universal proposition for two paths of positive order. It tests each nonempty induced vertex set in the ordinary barycentric realization and allows sphere summands of different dimensions, including zero.",
+      "credit": "Andrés Carnero Bravo posed Question Eighteen in the second arXiv version of On independence complexes of graph products. His Theorem Seventeen proves the hereditary assertion when the second path has at most four vertices, and his Proposition Fourteen determines the homotopy type for the whole product.",
+      "motivation": "The whole categorical product of two paths has a known independence complex homotopy type. The question asks whether every nonempty induced subgraph still has a contractible realization or the homotopy type of an ordinary wedge of spheres when the path orders are unrestricted.",
+      "statement": "For every pair of positive integers $n$ and $m$, does the categorical product $P_n\\times P_m$ belong to $\\mathcal{SW}$? Equivalently, for every nonempty subset $S\\subseteq V(P_n\\times P_m)$, is the geometric realization of $\\mathcal I((P_n\\times P_m)[S])$ contractible or homotopy equivalent to a wedge of spheres?",
+      "title": "Hereditary sphere wedges for categorical products of paths"
+    },
+    "zh": {
+      "contribution": "形式化目标用全称命题表述原问的肯定方向。它对每个非空诱导顶点集使用独立复形的通常重心坐标实现，并允许球面楔中的各个球面具有不同维数，包括零维。",
+      "credit": "安德烈斯·卡尔内罗·布拉沃在《图积的独立复形》第二个预印本版本中提出第十八问。他的第十七定理证明了第二条路径至多有四个顶点时的遗传结论，第十四命题给出整个范畴积的独立复形同伦型。",
+      "motivation": "两条路径的范畴积整体已有独立复形同伦型的分类。本题询问当两条路径的阶数任取正整数时，每个非空诱导子图的独立复形是否仍可缩或同伦等价于一个普通球面楔。",
+      "statement": "对任意正整数 $n$ 和 $m$，路径的范畴积 $P_n\\times P_m$ 是否属于 $\\mathcal{SW}$？等价地，对每个非空子集 $S\\subseteq V(P_n\\times P_m)$，独立复形 $\\mathcal I((P_n\\times P_m)[S])$ 的几何实现是否可缩，或同伦等价于一个球面楔？",
+      "title": "路径范畴积的独立复形是否遗传地具有球面楔的同伦型"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073912-E0F7-HereditarySphereWedgesForCategoricalProductsOfPaths",
+  "review_scope": {
+    "boundary_cases": "The convention on induced subgraphs excludes the vertexless case. Order one and singleton sets are retained, zero-dimensional spheres are allowed, and the empty wedge is a point.",
+    "correspondence": {
+      "conclusion": "The unsuspended independence realization of each induced subgraph is contractible or homotopy equivalent to one ordinary wedge of spheres.",
+      "correspondence": "A shift of path vertex labels preserves consecutive adjacency. The two-coordinate edge condition and the independent barycentric support identify the exact induced independence realization.",
+      "definitions": "The path, categorical product, independence complex and hereditary sphere-wedge property match the definitions in Section Two, with ordinary geometric realization and quotient topology.",
+      "hypotheses": "Take two paths of arbitrary positive order and any nonempty subset of their paired vertex set, with all ambient edges between chosen vertices retained.",
+      "reviewer": "site-review-x1UjwlRVVyPLEaYJwSqFDvFhMnVVtFp1ZgBIdiPdvac",
+      "scope": "The target is the affirmative statement of the full Question Eighteen. Theorem Seventeen covers bounded path orders, and Proposition Fourteen concerns only the entire categorical product.",
+      "source_statement": "Question Eighteen on page eight asks whether Theorem Seventeen extends to all second path orders. The first path order is already unrestricted in that theorem."
+    },
+    "dependencies": "The mathematical correspondence uses the definitions on pages two through four. The Lean target imports Mathlib, and references to earlier results account for their established scopes without assuming the requested extension.",
+    "domains": "Orders of both paths are positive natural numbers. Induced vertex sets are arbitrary nonempty subsets of the product, and sphere dimensions are independently chosen natural numbers.",
+    "nonvacuity": "Positive orders give an inhabited product grid. For every nonempty selected set a unit weight on a selected vertex gives an actual realization point.",
+    "preparer": "site-publication-27d481b4aff78f7f7b19ad99ac125d03babb583a",
+    "reviewer": "site-review-x1UjwlRVVyPLEaYJwSqFDvFhMnVVtFp1ZgBIdiPdvac",
+    "source_sha256": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c",
+    "target_digest": "b33e6674e37c339395cf8d53e9f9e2ca73f1e6f81bf8e0649f7cc3789eac8cef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrés Carnero Bravo"
+    ],
+    "locator": "On independence complexes of graph products, second arXiv version, Section Three, Question Eighteen, page eight. The definitions are in Section Two, pages two through four.",
+    "path": "README.md",
+    "prior_credit": "Andrés Carnero Bravo posed the question. His Theorem Seventeen proves the hereditary conclusion when the second path has at most four vertices. His Proposition Fourteen determines the homotopy type for the whole categorical product.",
+    "revision": "27d481b4aff78f7f7b19ad99ac125d03babb583a",
+    "sha256": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c"
+  },
+  "source_digest": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c",
+  "sources": {
+    "README.md": {
+      "sha256": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Topology\nopen scoped BigOperators ContinuousMap\n\ndef wishpool_target_prop : Prop :=\n  let consecutive (a b : ℕ) : Prop := a + 1 = b ∨ b + 1 = a\n  let sphere (d : ℕ) : Type :=\n    ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1)\n  let markedPoints (J : Type) (d : J → ℕ) (q : ∀ j, sphere (d j)) :\n      PUnit.{1} ⊕ (Σ j : J, sphere (d j)) → Prop :=\n    fun x => match x with\n      | Sum.inl _ => True\n      | Sum.inr ⟨j, p⟩ => p = q j\n  let identify (J : Type) (d : J → ℕ) (q : ∀ j, sphere (d j)) :\n      (PUnit.{1} ⊕ (Σ j : J, sphere (d j))) →\n      (PUnit.{1} ⊕ (Σ j : J, sphere (d j))) → Prop :=\n    fun a b => markedPoints J d q a ∧ markedPoints J d q b\n  let hasSphereType (X : Type) [TopologicalSpace X] : Prop :=\n    ContractibleSpace X ∨\n      ∃ (J : Type) (d : J → ℕ) (q : ∀ j, sphere (d j)),\n        letI : TopologicalSpace (Quot (identify J d q)) :=\n          TopologicalSpace.coinduced (Quot.mk (identify J d q)) inferInstance\n        Nonempty (X ≃ₕ Quot (identify J d q))\n  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ S : Set (Fin n × Fin m), S.Nonempty →\n      hasSphereType {x : (Fin n × Fin m) → ℝ //\n        (∀ v, 0 ≤ x v) ∧\n        (∑ v : Fin n × Fin m, x v) = 1 ∧\n        (∀ v, x v ≠ 0 → v ∈ S) ∧\n        (∀ u v : Fin n × Fin m, x u ≠ 0 → x v ≠ 0 →\n          ¬ (consecutive u.1.val v.1.val ∧ consecutive u.2.val v.2.val))}\n",
+    "state": "preparing",
+    "target_digest": "b33e6674e37c339395cf8d53e9f9e2ca73f1e6f81bf8e0649f7cc3789eac8cef"
+  },
+  "target_id": "proposition"
+}
