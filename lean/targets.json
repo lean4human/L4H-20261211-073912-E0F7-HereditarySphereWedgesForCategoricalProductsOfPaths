@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073912-E0F7-HereditarySphereWedgesForCategoricalProductsOfPaths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $n$ and $m$, does the categorical product $P_n\\times P_m$ belong to $\\mathcal{SW}$? Equivalently, for every nonempty subset $S\\subseteq V(P_n\\times P_m)$, is the geometric realization of $\\mathcal I((P_n\\times P_m)[S])$ contractible or homotopy equivalent to a wedge of spheres?",
+          "title": "Hereditary sphere wedges for categorical products of paths",
+          "value": "Determine whether the categorical product of two paths of arbitrary positive order has the following hereditary property. For every nonempty induced subgraph, the geometric realization of its independence complex is contractible or homotopy equivalent to a wedge of spheres."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n$ 和 $m$，路径的范畴积 $P_n\\times P_m$ 是否属于 $\\mathcal{SW}$？等价地，对每个非空子集 $S\\subseteq V(P_n\\times P_m)$，独立复形 $\\mathcal I((P_n\\times P_m)[S])$ 的几何实现是否可缩，或同伦等价于一个球面楔？",
+          "title": "路径范畴积的独立复形是否遗传地具有球面楔的同伦型",
+          "value": "判定任意两个正阶路径的范畴积是否具有如下遗传性质。其每个非空诱导子图的独立复形的几何实现可缩，或同伦等价于一个球面楔。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrés Carnero Bravo"
+        ],
+        "locator": "On independence complexes of graph products, second arXiv version, Section Three, Question Eighteen, page eight. The definitions are in Section Two, pages two through four.",
+        "path": "README.md",
+        "prior_credit": "Andrés Carnero Bravo posed the question. His Theorem Seventeen proves the hereditary conclusion when the second path has at most four vertices. His Proposition Fourteen determines the homotopy type for the whole categorical product.",
+        "revision": "27d481b4aff78f7f7b19ad99ac125d03babb583a",
+        "sha256": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c"
+      },
+      "state": "preparing",
+      "target_digest": "b33e6674e37c339395cf8d53e9f9e2ca73f1e6f81bf8e0649f7cc3789eac8cef"
+    }
+  }
 }
