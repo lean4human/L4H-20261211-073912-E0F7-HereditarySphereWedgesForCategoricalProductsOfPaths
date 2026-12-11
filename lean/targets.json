@@ -24,6 +24,30 @@
           "value": "判定任意两个正阶路径的范畴积是否具有如下遗传性质。其每个非空诱导子图的独立复形的几何实现可缩，或同伦等价于一个球面楔。"
         }
       },
+      "review": {
+        "boundary_cases": "The convention on induced subgraphs excludes the vertexless case. Order one and singleton sets are retained, zero-dimensional spheres are allowed, and the empty wedge is a point.",
+        "correspondence": {
+          "conclusion": "The unsuspended independence realization of each induced subgraph is contractible or homotopy equivalent to one ordinary wedge of spheres.",
+          "correspondence": "A shift of path vertex labels preserves consecutive adjacency. The two-coordinate edge condition and the independent barycentric support identify the exact induced independence realization.",
+          "definitions": "The path, categorical product, independence complex and hereditary sphere-wedge property match the definitions in Section Two, with ordinary geometric realization and quotient topology.",
+          "hypotheses": "Take two paths of arbitrary positive order and any nonempty subset of their paired vertex set, with all ambient edges between chosen vertices retained.",
+          "reviewer": "site-review-x1UjwlRVVyPLEaYJwSqFDvFhMnVVtFp1ZgBIdiPdvac",
+          "scope": "The target is the affirmative statement of the full Question Eighteen. Theorem Seventeen covers bounded path orders, and Proposition Fourteen concerns only the entire categorical product.",
+          "source_statement": "Question Eighteen on page eight asks whether Theorem Seventeen extends to all second path orders. The first path order is already unrestricted in that theorem."
+        },
+        "dependencies": "The mathematical correspondence uses the definitions on pages two through four. The Lean target imports Mathlib, and references to earlier results account for their established scopes without assuming the requested extension.",
+        "domains": "Orders of both paths are positive natural numbers. Induced vertex sets are arbitrary nonempty subsets of the product, and sphere dimensions are independently chosen natural numbers.",
+        "evidence": {
+          "audit_sha256": "b90928ea73eb26c476f303835c9b2a80d2e43d15a3c6ee8b1b76e37821be4264",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61ef0392de75b67d61c9c837662126b7b616bbe7f35ff879c404d8ff19e84c8e"
+        },
+        "nonvacuity": "Positive orders give an inhabited product grid. For every nonempty selected set a unit weight on a selected vertex gives an actual realization point.",
+        "preparer": "site-publication-27d481b4aff78f7f7b19ad99ac125d03babb583a",
+        "reviewer": "site-review-x1UjwlRVVyPLEaYJwSqFDvFhMnVVtFp1ZgBIdiPdvac",
+        "source_sha256": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c",
+        "target_digest": "b33e6674e37c339395cf8d53e9f9e2ca73f1e6f81bf8e0649f7cc3789eac8cef"
+      },
       "source": {
         "authors": [
           "Andrés Carnero Bravo"
@@ -34,7 +58,7 @@
         "revision": "27d481b4aff78f7f7b19ad99ac125d03babb583a",
         "sha256": "b74a3e44d9a080a7d34338d59c7b7e1cd79cce95ef297e3e435646ffd06ef35c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b33e6674e37c339395cf8d53e9f9e2ca73f1e6f81bf8e0649f7cc3789eac8cef"
     }
   }
